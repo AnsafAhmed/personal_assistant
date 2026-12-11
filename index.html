@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="greeting" id="greeting">Good morning</span>
+      <span class="date" id="current-date"></span>
+    </div>
+    <div class="topbar-center">
+      <span class="clock" id="clock"></span>
+    </div>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- Weather -->
+    <section class="card weather-card" id="weather-card">
+      <h2 class="card-title">Weather</h2>
+      <div class="weather-content" id="weather-content">
+        <div class="weather-loading">Detecting location…</div>
+      </div>
+    </section>
+
+    <!-- Pomodoro -->
+    <section class="card pomodoro-card">
+      <h2 class="card-title">Pomodoro</h2>
+      <div class="pomodoro-tabs">
+        <button class="pomo-tab active" data-minutes="25">Work</button>
+        <button class="pomo-tab" data-minutes="5">Short Break</button>
+        <button class="pomo-tab" data-minutes="15">Long Break</button>
+      </div>
+      <div class="pomodoro-display">
+        <span id="pomo-time">25:00</span>
+      </div>
+      <div class="pomodoro-controls">
+        <button class="btn btn-primary" id="pomo-start">Start</button>
+        <button class="btn btn-ghost" id="pomo-reset">Reset</button>
+      </div>
+      <div class="pomo-count">Sessions today: <span id="pomo-sessions">0</span></div>
+    </section>
+
+    <!-- Tasks -->
+    <section class="card tasks-card">
+      <h2 class="card-title">Tasks</h2>
+      <div class="task-input-row">
+        <input type="text" id="task-input" placeholder="Add a task…" maxlength="120" />
+        <button class="btn btn-primary" id="task-add">Add</button>
+      </div>
+      <div class="task-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="done">Done</button>
+      </div>
+      <ul class="task-list" id="task-list"></ul>
+      <div class="task-footer">
+        <span id="task-count">0 remaining</span>
+        <button class="btn btn-ghost btn-sm" id="clear-done">Clear done</button>
+      </div>
+    </section>
+
+    <!-- Notes -->
+    <section class="card notes-card">
+      <h2 class="card-title">Notes</h2>
+      <div class="notes-toolbar">
+        <button class="btn btn-ghost btn-sm" id="note-new">+ New</button>
+        <select id="note-select"></select>
+        <button class="btn btn-ghost btn-sm" id="note-delete">Delete</button>
+      </div>
+      <textarea id="note-editor" placeholder="Start typing…"></textarea>
+      <div class="notes-footer">
+        <span id="note-saved">Auto-saved</span>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="card links-card">
+      <h2 class="card-title">Quick Links</h2>
+      <div class="link-input-row">
+        <input type="text" id="link-name" placeholder="Name" maxlength="30" />
+        <input type="url" id="link-url" placeholder="https://…" />
+        <button class="btn btn-primary" id="link-add">Add</button>
+      </div>
+      <div class="links-grid" id="links-grid"></div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
